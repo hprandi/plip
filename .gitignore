@@ -1,0 +1,9 @@
+.DS_Store
+
+# Xcode: per-user state (like .idea/workspace.xml)
+xcuserdata/
+*.xcuserstate
+
+# Build output (like build/ in Gradle)
+DerivedData/
+build/
