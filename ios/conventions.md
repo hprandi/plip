@@ -14,6 +14,12 @@
 - Struct body: stored properties, initializers and small nested types central to the type.
 - Extensions: protocol conformances (one protocol per extension), helper methods and computed properties.
 
+## Naming
+
+- Screens end in `Screen` (`ExpenseListScreen`).
+- Components have no suffix (`ExpenseRow`).
+- A screen's view model is `<Name>ViewModel` (`ExpenseListViewModel`).
+
 ## General conventions
 
 - Avoid comments. Comment only when the why is not evident from the code. Before commenting, try to make the why explicit with well-named methods and variables.
