@@ -6,4 +6,10 @@ extension Container {
         self { InMemoryPersonRepository() }
             .singleton
     }
+
+    @MainActor
+    var expenseRepository: Factory<any ExpenseRepository> {
+        self { InMemoryExpenseRepository() }
+            .singleton
+    }
 }

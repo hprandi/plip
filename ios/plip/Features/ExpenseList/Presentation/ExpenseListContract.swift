@@ -1,5 +1,5 @@
 enum ExpenseListContract {
     struct State {
-        var items: [ExpenseListItem]
+        var items: [ExpenseListItem] = []
     }
 }
