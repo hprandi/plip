@@ -18,7 +18,8 @@
 
 - MVVM with unidirectional data flow.
 - Each screen has a contract, `<Name>Contract`: a caseless `enum` grouping its `State`, `Event` and `Effect` types, in its own file.
-- A view model exposes a single `private(set) var state: <Name>Contract.State`, its only output.
+- A view model has two outputs: `private(set) var state: <Name>Contract.State` and, when it has one-off effects, `let effects: AsyncStream<<Name>Contract.Effect>`.
+- The screen consumes effects in `.task { for await effect in viewModel.effects { … } }`.
 - A view model receives user input only through a synchronous `func onEvent(_ event: <Name>Contract.Event)`.
 - Work tied to the screen's lifetime (e.g. observing a repository) goes in `func run() async`, started by the screen's `.task { await viewModel.run() }`.
 - Views never write to view model state: no `@Bindable` or `$viewModel.property`.
