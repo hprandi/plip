@@ -4,6 +4,7 @@ enum AddFriendContract {
     struct State {
         var name = ""
         var isSaving = false
+        var canAdd: Bool { !name.trimmingCharacters(in: .whitespaces).isEmpty && !isSaving }
     }
 
     enum Event {
@@ -14,11 +15,5 @@ enum AddFriendContract {
 
     enum Effect {
         case dismiss
-    }
-}
-
-extension AddFriendContract.State {
-    var canAdd: Bool {
-        !name.trimmingCharacters(in: .whitespaces).isEmpty && !isSaving
     }
 }
