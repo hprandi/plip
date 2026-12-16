@@ -12,25 +12,22 @@ final class ExpenseListViewModel {
     @Injected(\.personRepository) private var personRepository
 
     func run() async {
+        await observeExpenses()
+    }
+
+    private func observeExpenses() async {
         let changes = Observations { (self.expenseRepository.expenses, self.personRepository.people) }
         for await (expenses, people) in changes {
-            state.items = Self.makeItems(expenses: expenses, people: people)
+            let peopleById = Dictionary(uniqueKeysWithValues: people.map { ($0.id, $0) })
+            state.items = expenses
+                .sorted { $0.date > $1.date }
+                .map { $0.toListItem(payerName: peopleById[$0.payerId]?.name ?? "") }
         }
     }
 }
 
-private extension ExpenseListViewModel {
-    static func makeItems(expenses: [Expense], people: [Person]) -> [ExpenseListItem] {
-        let peopleById = Dictionary(uniqueKeysWithValues: people.map { ($0.id, $0) })
-        return expenses
-            .sorted { $0.date > $1.date }
-            .map { expense in
-                ExpenseListItem(
-                    id: expense.id,
-                    title: expense.title,
-                    payerName: peopleById[expense.payerId]?.name ?? "",
-                    amount: expense.amount
-                )
-            }
+private extension Expense {
+    func toListItem(payerName: String) -> ExpenseListItem {
+        ExpenseListItem(id: id, title: title, payerName: payerName, amount: amount)
     }
 }

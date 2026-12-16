@@ -12,7 +12,10 @@
 ## Structs and extensions
 
 - Struct body: stored properties, initializers and small nested types central to the type.
-- Extensions: protocol conformances (one protocol per extension), helper methods and computed properties.
+- Extensions: protocol conformances (one protocol per extension), accessory methods and computed properties.
+- Core logic of a type stays in its body, split into small, well-named private methods.
+- Conversions between types (e.g. domain to screen item) are extension methods on the source type, named `to<Target>()`.
+- `run()` and event handlers delegate to named private methods instead of holding the implementation.
 
 ## Presentation architecture
 

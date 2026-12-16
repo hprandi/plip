@@ -18,8 +18,18 @@ final class FriendListViewModel {
     }
 
     func run() async {
+        await observeFriends()
+    }
+
+    private func observeFriends() async {
         for await people in Observations({ self.personRepository.people }) {
-            state.items = people.map { FriendListItem(id: $0.id, name: $0.name) }
+            state.items = people.map { $0.toListItem() }
         }
+    }
+}
+
+private extension Person {
+    func toListItem() -> FriendListItem {
+        FriendListItem(id: id, name: name)
     }
 }
