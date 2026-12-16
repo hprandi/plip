@@ -19,6 +19,23 @@ struct FriendListScreen: View {
             }
         }
         .navigationTitle("Friends")
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button("Add Friend", systemImage: "plus") {
+                    viewModel.onEvent(.addTapped)
+                }
+            }
+        }
+        .sheet(isPresented: Binding(
+            get: { viewModel.state.isAddFriendPresented },
+            set: { isPresented in
+                if !isPresented { viewModel.onEvent(.addFriendDismissed) }
+            }
+        )) {
+            NavigationStack {
+                AddFriendScreen()
+            }
+        }
         .task { await viewModel.run() }
     }
 }
