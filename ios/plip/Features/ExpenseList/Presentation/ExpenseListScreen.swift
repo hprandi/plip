@@ -19,6 +19,23 @@ struct ExpenseListScreen: View {
             }
         }
         .navigationTitle("Expenses")
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button("Add Expense", systemImage: "plus") {
+                    viewModel.onEvent(.addTapped)
+                }
+            }
+        }
+        .sheet(isPresented: Binding(
+            get: { viewModel.state.isAddExpensePresented },
+            set: { isPresented in
+                if !isPresented { viewModel.onEvent(.addExpenseDismissed) }
+            }
+        )) {
+            NavigationStack {
+                AddExpenseScreen()
+            }
+        }
         .task { await viewModel.run() }
     }
 }

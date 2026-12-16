@@ -11,6 +11,15 @@ final class ExpenseListViewModel {
     @ObservationIgnored
     @Injected(\.personRepository) private var personRepository
 
+    func onEvent(_ event: ExpenseListContract.Event) {
+        switch event {
+        case .addTapped:
+            state.isAddExpensePresented = true
+        case .addExpenseDismissed:
+            state.isAddExpensePresented = false
+        }
+    }
+
     func run() async {
         await observeExpenses()
     }
