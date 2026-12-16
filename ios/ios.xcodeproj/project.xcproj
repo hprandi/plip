@@ -10,6 +10,15 @@
       "Base",
     ],
   },
+  "packages": [
+    {
+      "kind": "remote",
+      "repository": "https://github.com/hmlongco/Factory",
+      "version": {
+        "version": "3.7.0",
+      },
+    },
+  ],
   "files": [
     { "kind": "folder", "path": "plip", "target-membership": [ "plip" ] },
     {
@@ -30,6 +39,13 @@
         "compile-sources",
         "frameworks",
         "resources",
+      ],
+      "package-product-members": [
+        {
+          "package": "Factory",
+          "product-name": "FactoryKit",
+          "build-phase": { "build-phase": "frameworks" },
+        },
       ],
       "build-settings": {
         "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
