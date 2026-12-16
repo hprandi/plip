@@ -4,9 +4,9 @@
 
 - Folders are PascalCase.
 - `App/`: app entry point and composition root.
-- `Core/Domain/`: entities and repository protocols shared by more than one feature.
+- `Core/Domain/`: entities, repository protocols and domain logic shared by more than one feature.
 - `Core/Data/`: persistence and repository implementations shared by more than one feature.
-- `Features/<Name>/`: one folder per feature, with only the layers it needs (`Domain/`, `Data/`, `Presentation/`).
+- `Features/<Feature>/`: one folder per feature (e.g. `FriendList/`), with only the layers it needs (`Domain/`, `Data/`, `Presentation/`).
 - Code used by a single feature lives in that feature, not in `Core/`.
 
 ## Structs and extensions
