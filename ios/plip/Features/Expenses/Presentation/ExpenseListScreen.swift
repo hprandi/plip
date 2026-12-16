@@ -4,7 +4,7 @@ struct ExpenseListScreen: View {
     @State private var viewModel = ExpenseListViewModel.sample()
 
     var body: some View {
-        List(viewModel.items) { item in
+        List(viewModel.state.items) { item in
             ExpenseRow(item: item)
         }
         .navigationTitle("Expenses")
@@ -12,7 +12,7 @@ struct ExpenseListScreen: View {
 }
 
 private struct ExpenseRow: View {
-    let item: ExpenseListViewModel.ExpenseItem
+    let item: ExpenseListItem
 
     var body: some View {
         HStack {

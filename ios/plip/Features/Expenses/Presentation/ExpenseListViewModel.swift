@@ -3,32 +3,21 @@ import Observation
 
 @Observable
 final class ExpenseListViewModel {
-    private(set) var expenses: [Expense]
-    private let peopleById: [Person.ID: Person]
+    private(set) var state: ExpenseListContract.State
 
     init(people: [Person], expenses: [Expense]) {
-        self.peopleById = Dictionary(uniqueKeysWithValues: people.map { ($0.id, $0) })
-        self.expenses = expenses
-    }
-
-    var items: [ExpenseItem] {
-        expenses
+        let peopleById = Dictionary(uniqueKeysWithValues: people.map { ($0.id, $0) })
+        let items = expenses
             .sorted { $0.date > $1.date }
             .map { expense in
-                ExpenseItem(
+                ExpenseListItem(
                     id: expense.id,
                     title: expense.title,
                     payerName: peopleById[expense.payerId]?.name ?? "",
                     amount: expense.amount
                 )
             }
-    }
-
-    struct ExpenseItem: Identifiable {
-        let id: Expense.ID
-        let title: String
-        let payerName: String
-        let amount: Decimal
+        state = ExpenseListContract.State(items: items)
     }
 }
 
